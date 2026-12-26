@@ -10,6 +10,7 @@ import { webhook } from './controllers/payments.js';
 for (const k of ['MONGO_URI', 'JWT_SECRET'])
   if (!process.env[k]) throw new Error(`Missing ${k} in .env`);
 const app = express();
+app.set('trust proxy', 1);
 app.use(cors({ origin: process.env.CLIENT_URL }));
 app.post('/api/payments/webhook', express.raw({ type: 'application/json' }), webhook);
 app.use(express.json({ limit: '50kb' }));
