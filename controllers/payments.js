@@ -21,7 +21,11 @@ export async function createOrder(req, res) {
       const total = items.filter((x) => x.id === i.id).reduce((s, x) => s + x.qty, 0);
       if (!p || p.stock < total)
         return res.status(400).json({ message: 'An item in your cart is unavailable' });
+      if (p.colors.length && !p.colors.includes(i.color)) {
+        return res.status(400).json({ message: 'Please choose a colour again' });
+      }
       products.push({
+        color: i.color,
         product: p._id,
         name: p.name,
         price: p.price,

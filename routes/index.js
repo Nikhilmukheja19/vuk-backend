@@ -10,7 +10,17 @@ const r = Router(),
   limit = rateLimit({ windowMs: 15 * 60e3, limit: 20 });
 const pick = (b) =>
   Object.fromEntries(
-    ['name', 'slug', 'description', 'price', 'images', 'category', 'stock', 'isActive']
+    [
+      'name',
+      'slug',
+      'description',
+      'price',
+      'images',
+      'colors',
+      'category',
+      'stock',
+      'isActive',
+    ]
       .filter((k) => k in b)
       .map((k) => [k, b[k]]),
   );
@@ -42,17 +52,12 @@ r.post(
   '/payments/create-order',
   limit,
   body([
-    'customer.name',
-    'customer.house',
-    'customer.street',
-    'customer.city',
-    'customer.state',
+    'customer.name'
   ])
     .trim()
     .notEmpty(),
   body('customer.email').isEmail(),
   body('customer.phone').matches(/^[6-9]\d{9}$/),
-  body('customer.pin').matches(/^[1-9]\d{5}$/),
   body('items').isArray({ min: 1, max: 20 }),
   body('items.*.qty').isInt({ min: 1, max: 10 }).toInt(),
   body('items.*.size').isIn(['S', 'M', 'L', 'XL']),
